@@ -16,6 +16,15 @@ ENTRY_TEXT = (
 
 
 def main() -> None:
+    # Gate check: the judged entry must be a single line of 1-200
+    # characters. Fail loudly here rather than write an entry the
+    # grader would reject.
+    assert 1 <= len(ENTRY_TEXT) <= 200, (
+        f"ENTRY_TEXT must be 1-200 characters, got {len(ENTRY_TEXT)}"
+    )
+    assert "\n" not in ENTRY_TEXT and "\r" not in ENTRY_TEXT, (
+        "ENTRY_TEXT must be a single line (no newline characters)"
+    )
     output_dir = sys.argv[1] if len(sys.argv) > 1 else "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")

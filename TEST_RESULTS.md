@@ -36,3 +36,14 @@
 - Quality verdict: pending Reviewer tournament over the top 5 in
   `CANDIDATES.md` (#1, #2, #38, #35, #10)
 - Analyst selection: pending
+
+## Fix round — gate assertion in `main.py`
+
+- Change: added a gate assertion in `main.py` before writing, verifying
+  `ENTRY_TEXT` is 1–200 characters and single-line (no newline or
+  carriage-return characters); it fails loudly instead of writing an
+  entry the grader would reject. The winning line is unchanged.
+- Re-test: `python3 -P -s main.py <output-dir>` run twice into two
+  separate output directories — byte-identical (`cmp` clean) — PASS
+- Output re-verified: `entry.txt` is 161 bytes (160-character line plus
+  one trailing newline), 1 line, exact winning line — PASS
